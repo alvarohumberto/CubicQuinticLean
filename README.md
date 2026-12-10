@@ -25,16 +25,16 @@ Equation numbers refer to the paper. Every theorem is proved without `sorry` and
 
 | Lean theorem | Statement | Paper |
 |---|---|---|
-| `disc_energyCubic` | $\operatorname{Disc}P=\Delta$, where $P(z)=2C_1-\alpha z-\tfrac\beta2z^2-\tfrac\gamma3z^3$; uses Mathlib's `Cubic.discr` | (46) |
-| `disc_F` | $\operatorname{Disc}F=1296\,\Delta$ for the parameter cubic of the branch $\mu=0$ | (33) |
-| `disc_H` | $\operatorname{Disc}H=1152^2C_1^4\,\Delta$ for the eliminant of the branch $\mu\ne0$ | (42) |
-| `cardano_invariant` | $4K_0^3-J_0^2=108\,C_1^2\Delta$ | §4 |
+| `disc_energyCubic` | $\mathrm{Disc}(P)=\Delta$, where $P(z)=2C_1-\alpha z-\tfrac\beta2z^2-\tfrac\gamma3z^3$; uses Mathlib's `Cubic.discr` | (46) |
+| `disc_F` | $\mathrm{Disc}(F)=1296 \Delta$ for the parameter cubic of the branch $\mu=0$ | (33) |
+| `disc_H` | $\mathrm{Disc}(H)=1152^2C_1^4 \Delta$ for the eliminant of the branch $\mu\ne0$ | (42) |
+| `cardano_invariant` | $4K_0^3-J_0^2=108 C_1^2\Delta$ | §4 |
 | `discCQ_turning_point` | $\Delta=a_s^2D_0/36$ when $v_0=0$ | §3.1 |
 | `F_eq_zero_of_P_eq_zero` | $P(\rho)=0,\ \lambda(\rho-s)=1\Rightarrow F(\lambda)=0$: roots of $P$ give the branch $\mu=0$ | (47)–(48) |
 | `H_eq`, `cardano_form` | $H=(3\alpha-18C_1L)f+2C_1g$; depressed form $8T^3-6K_0T+J_0=9C_1H$ | (41), (43) |
 | `P_factorization` | $f=g=0\Rightarrow P(z)=[2C_1+(4C_1L-\alpha)z][1-2Lz+(L^2-4M)z^2]$ | (50) |
-| `normalization_sq`, `P_s_eq` | $(1-\mu s^2)^2=h^2\delta_h$ and $v_0^2=[2C_1+(4C_1L-\alpha)s]\,\delta_h$ | (54)–(55) |
-| `normalization_product` | $4C_1^2\,\delta_1\delta_2\delta_3=P(s)^2=v_0^4$ | Thm 3, (56) |
+| `normalization_sq`, `P_s_eq` | $(1-\mu s^2)^2=h^2\delta_h$ and $v_0^2=[2C_1+(4C_1L-\alpha)s] \delta_h$ | (54)–(55) |
+| `normalization_product` | $4C_1^2 \delta_1\delta_2\delta_3=P(s)^2=v_0^4$ | Thm 3, (56) |
 | `turning_point_delta` | $\delta_1=K_a/H_a$ at a turning point (in division-free form) | (63) |
 | `rational_chart` | the energy of $x$ equals $h(1-\mu z^2)^2$ times the energy of $y$ | (29), (67) |
 | `fractional_linear_energy` | the substitution $y=A\frac{1-u}{1+u}$ yields an even quartic energy | (9) |
