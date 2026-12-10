@@ -1,0 +1,48 @@
+name: Lean build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * 1"   # weekly: keep up with Mathlib
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Use the Lean version of current Mathlib
+        run: curl -sSfL https://raw.githubusercontent.com/leanprover-community/mathlib4/master/lean-toolchain -o lean-toolchain
+
+      - name: Fetch Mathlib and its build cache
+        run: |
+          lake update
+          lake exe cache get
+
+      - name: Build
+        run: lake build
+
+      - name: No sorry, no extra axioms
+        run: |
+          ! grep -rn --include=*.lean -E '\bsorry\b|^\s*axiom\b' CubicQuintic CubicQuintic.lean
+          lake env lean scripts/Axioms.lean | tee axioms.txt
+          ! grep -E 'sorryAx' axioms.txt
+
+  certificates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install sympy
+      - name: Independent SymPy check of every ring / linear_combination certificate
+        run: python scripts/check_certificates.py .
